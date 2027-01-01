@@ -1,0 +1,6 @@
+__pycache__/
+*.rp
+*.rp-journal
+data.json
+.env
+session.txt
