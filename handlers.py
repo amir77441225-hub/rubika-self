@@ -548,13 +548,21 @@ async def restore_name(bot):
 
 
 async def name_clock_loop(bot):
+    backoff = 0
     while bot.running:
         on = bot.st.name_clock if bot.st.name_clock is not None else bot.cfg.name_clock
         if on:
             try:
                 await update_name_clock(bot)
+                backoff = 0
             except Exception as e:
                 log.warning("name clock: %s", e)
+                if "TOO_REQUESTS" in str(e):
+                    # Rubika rate limit: back off 5, 10, 20, 30 min
+                    backoff = min(max(300, backoff * 2), 1800)
+                    log.warning("name clock paused %ss (rate limit)", backoff)
+                    await asyncio.sleep(backoff)
+                    continue
         await asyncio.sleep(60 - bot.now().second + 0.5)
 
 

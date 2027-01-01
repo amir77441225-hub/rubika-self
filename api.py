@@ -7,7 +7,7 @@ import time
 
 log = logging.getLogger("rubika_self.api")
 
-RETRYABLE_DET = {"TOO_REQUESTS", "SERVER_ERROR", "ERROR_TRY_AGAIN", "INTERNAL_PROBLEM"}
+RETRYABLE_DET = {"SERVER_ERROR", "ERROR_TRY_AGAIN", "INTERNAL_PROBLEM"}
 
 
 class APIError(Exception):
