@@ -95,8 +95,7 @@ def register(bot):
             "📊 **وضعیت قابلیت‌های ربات:**\n\n"
             f"🗑 ضد حذف: {_st(bot.st.anti_delete_active)}\n"
             f"🚨 هشدار کلمات: {_st(bot.st.keyword_alert_active)}\n"
-            f"🕐 ساعت کنار اسم: {_st(clock)}\n"
-            f"🪄 واکنش خودکار: {_st(bool(bot.st.reactions))}\n"
+                f"🪄 واکنش خودکار: {_st(bool(bot.st.reactions))}\n"
             f"🤖 پاسخ هوش مصنوعی به بقیه: {_st(bot.st.guests_enabled)}\n"
             f"🔇 کاربران ساکت: {mutes}\n"
             f"🕒 پیام‌های زمان‌دار: {len(bot.st.scheduled)}\n"))
@@ -272,15 +271,7 @@ def register(bot):
     # ------------------------------------------------------------ ساعت
     @c(r'^ساعت خودکار(?:\s+(روشن|خاموش))?$')
     async def clock_cmd(bot, m):
-        on = m.match.group(1) != "خاموش"
-        bot.st.name_clock = on
-        await bot.save_db()
-        if on:
-            await update_name_clock(bot)
-            await bot.reply(m, "🕐 ساعت کنار اسم **روشن** شد.")
-        else:
-            await restore_name(bot)
-            await bot.reply(m, "🕐 ساعت کنار اسم **خاموش** شد.")
+        await bot.reply(m, "🕐 قابلیت ساعت کنار اسم حذف شده.")
 
     # ------------------------------------------------------------ واکنش خودکار
     @c(r'^واکنش\s+([0-9۰-۹]+|مختلف)\s+(\S+)\s+(.+)$')

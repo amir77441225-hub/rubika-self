@@ -151,15 +151,6 @@ class TestSteal(Base):
         self.assertIn("پشتیبانی نمی‌شه", self.last_text())
 
 
-class TestClock(Base):
-    async def test_clock_on_off(self):
-        self.api.first_name = "امیر"
-        await self.run_cmd("ساعت خودکار")
-        self.assertRegex(self.api.first_name, r"^امیر [𝟘-𝟡]{2}:[𝟘-𝟡]{2}$")
-        await self.run_cmd("ساعت خودکار خاموش")
-        self.assertEqual(self.api.first_name, "امیر")
-
-
 class TestReactions(Base):
     async def test_auto_react(self):
         await self.run_cmd("واکنش ۱ اینجا 👍", chat=CHANNEL)

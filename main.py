@@ -42,7 +42,6 @@ async def run(cfg):
     bot, client = await build_bot(cfg)
     log.info("✅ سلف‌بات روبیکا روشن شد (%s)", bot.owner_name)
     bot.spawn(handlers.scheduler_loop(bot))
-    bot.spawn(handlers.name_clock_loop(bot))
     try:
         await bot.poll_forever()
     finally:
